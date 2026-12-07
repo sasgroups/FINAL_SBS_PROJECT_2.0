@@ -1,8 +1,8 @@
 {
-  "kioskId": 4,
-  "kioskName": "Kiosk-4",
-  "kioskLocation": null,
+  "kioskId": 24,
+  "kioskName": "kiosk1",
+  "kioskLocation": "hyd",
   "assignedConveyor": null,
   "ip_address": null,
-  "updatedAt": "2026-08-05T11:14:39.017Z"
+  "updatedAt": "2026-12-07T05:36:46.862Z"
 }

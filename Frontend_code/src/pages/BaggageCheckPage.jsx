@@ -208,7 +208,7 @@ export default function BaggageCheckPage() {
       const abortController = new AbortController();
       const timeoutIdFetch = setTimeout(() => abortController.abort(), 4500);
       try {
-        const res = await fetch(`${API_URL3}/api/detection`, {
+        const res = await fetch(`${API_URL3}/api/baggage/measure?t=${Date.now()}`, {
           signal: abortController.signal,
           cache: 'no-store',
           headers: {
@@ -220,14 +220,29 @@ export default function BaggageCheckPage() {
         const data = await res.json();
         errorCount = 0;
 
-        if (data?.detected && weightStable && currentWeight > 0.1) {
+        const dimensionsSource = data?.dimensions || data?.baggage || data?.measurements || data;
+        const height = Math.round(
+          Number(dimensionsSource.height_cm ?? dimensionsSource.height ?? 0)
+        );
+        const width = Math.round(
+          Number(dimensionsSource.width_cm ?? dimensionsSource.width ?? 0)
+        );
+        const length = Math.round(
+          Number(dimensionsSource.length_cm ?? dimensionsSource.length ?? 0)
+        );
+        const detected =
+          (Boolean(data?.detected) || (height > 0 && width > 0 && length > 0)) &&
+          weightStable &&
+          currentWeight > 0.1;
+
+        if (detected) {
           clearTimeout(timeoutId);
           setDimensions({
-            height: data.height_cm,
-            width: data.width_cm,
-            length: data.length_cm,
+            height,
+            width,
+            length,
           });
-          const totalLinearCm = data.height_cm + data.width_cm + data.length_cm;
+          const totalLinearCm = height + width + length;
           setVolume(Math.round(totalLinearCm));
           setObjectDetected(true);
           setNoBagTimeout(false);

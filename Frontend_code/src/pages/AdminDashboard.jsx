@@ -1,4 +1,8 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
+import {
+  getKioskLightStatus,
+  setKioskLightStatus,
+} from "../utils/kioskLights";
 import { 
   FaTachometerAlt,   // Dashboard
   FaPlane,           // Airline Management
@@ -19,7 +23,45 @@ const DeviceStatusDashboard = lazy(() => import('./DeviceStatusDashboard'));
 
 const Maintenance = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [greenLightEnabled, setGreenLightEnabled] = useState(false);
+  const [lightStatusLoading, setLightStatusLoading] = useState(true);
+  const [lightUpdating, setLightUpdating] = useState(false);
+  const [lightError, setLightError] = useState("");
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+
+    getKioskLightStatus()
+      .then(({ status }) => {
+        if (active) setGreenLightEnabled(status === "working");
+      })
+      .catch((error) => {
+        if (active) setLightError(`Could not load kiosk light status: ${error.message}`);
+      })
+      .finally(() => {
+        if (active) setLightStatusLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleLightToggle = async () => {
+    const nextEnabled = !greenLightEnabled;
+    setLightUpdating(true);
+    setLightError("");
+
+    try {
+      await setKioskLightStatus(nextEnabled ? "working" : "not_working");
+      setGreenLightEnabled(nextEnabled);
+    } catch (error) {
+      setLightError(`Could not update kiosk light: ${error.message}`);
+    } finally {
+      setLightUpdating(false);
+    }
+  };
 
   // Check for token on component mount and when activeTab changes
   useEffect(() => {
@@ -125,6 +167,38 @@ const Maintenance = () => {
 
       {/* Main Content */}
       <main className="ml-20 bg-gray-100 min-h-screen p-6 flex-grow overflow-y-auto w-full">
+        <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div>
+            <h2 className="text-lg font-semibold text-slate-800">Kiosk indicator light</h2>
+            <p className="text-sm text-slate-600" aria-live="polite">
+              {lightStatusLoading
+                ? "Checking light status..."
+                : greenLightEnabled
+                  ? "Green light is on"
+                  : "Red light is on"}
+            </p>
+            {lightError && (
+              <p className="mt-1 text-sm text-red-600" role="alert">{lightError}</p>
+            )}
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={greenLightEnabled}
+            aria-label="Kiosk green light"
+            disabled={lightStatusLoading || lightUpdating}
+            onClick={handleLightToggle}
+            className={`relative inline-flex h-9 w-16 items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
+              greenLightEnabled ? "bg-emerald-600" : "bg-red-600"
+            }`}
+          >
+            <span
+              className={`inline-block h-7 w-7 transform rounded-full bg-white transition-transform ${
+                greenLightEnabled ? "translate-x-8" : "translate-x-1"
+              }`}
+            />
+          </button>
+        </section>
         <Suspense fallback={
           <div className="flex h-full w-full items-center justify-center">
             <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-slate-800"></div>

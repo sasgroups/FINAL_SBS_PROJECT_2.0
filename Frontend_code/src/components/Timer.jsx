@@ -3,7 +3,7 @@ import { CircularProgressbar } from 'react-circular-progressbar';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
 
-const TimerModal = () => {
+const TimerModal = ({ inline = false }) => {
   const [timerStart, setTimerStart] = useState(null);
   const [modalTimerStart, setModalTimerStart] = useState(null);
   const [timer, setTimer] = useState(null);
@@ -106,7 +106,13 @@ const TimerModal = () => {
   return (
     <>
       {/* Main timer circle */}
-      <div className="w-24 h-24 flex items-center justify-center absolute top-32 left-6">
+      <div
+        className={`flex shrink-0 items-center justify-center ${
+          inline
+            ? "relative h-16 w-16 sm:h-20 sm:w-20"
+            : "absolute left-6 top-32 h-24 w-24"
+        }`}
+      >
         <CircularProgressbar
           value={(timer / timerStart) * 100}
           text={`${timer}`}

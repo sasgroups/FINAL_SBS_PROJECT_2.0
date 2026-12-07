@@ -68,7 +68,7 @@ const ScannerSection = ({ scanning, barcodeDetected, onScan, onShowInstructions 
       <style>{STYLES}</style>
 
       <div
-        className="rounded-3xl  relative overflow-hidden h-full shadow-2xl"
+        className="relative h-full min-h-[460px] flex-1 overflow-hidden rounded-3xl shadow-2xl xl:min-h-[500px]"
         style={{
           background: barcodeDetected
             ? "rgba(255, 255, 255, 0.06)"
@@ -79,12 +79,12 @@ const ScannerSection = ({ scanning, barcodeDetected, onScan, onShowInstructions 
         }}
       >
         <div
-          className="relative rounded-[23px] p-6 h-full flex flex-col w-full justify-between gap-5"
+          className="relative flex h-full min-h-[460px] w-full flex-col justify-between gap-3 rounded-[23px] p-4 xl:min-h-[500px]"
           style={{ backgroundColor: "var(--theme-cardBg)" }}
         >
           {/* ── Header ── */}
           <div
-            className="flex items-center gap-3 pb-4 mb-1 border-b"
+            className="mb-0 flex items-center gap-3 border-b pb-3"
             style={{ borderColor: "rgba(255,255,255,0.08)" }}
           >
             <div className="flex items-center gap-2">
@@ -110,10 +110,10 @@ const ScannerSection = ({ scanning, barcodeDetected, onScan, onShowInstructions 
           </div>
 
           {/* ── Scanner Viewport ── */}
-          <div className="flex items-center justify-center w-full flex-1 py-4">
+          <div className="flex w-full items-center justify-center py-1">
             <div
               className="relative cursor-pointer select-none flex-shrink-0"
-              style={{ width: 180, maxWidth: 350, aspectRatio: "1 / 1", minHeight: 170, maxHeight: 330 }}
+              style={{ width: 160, maxWidth: 350, aspectRatio: "1 / 1", minHeight: 160, maxHeight: 330 }}
               onClick={onScan}
             >
               {/* Outer pulse ring */}
@@ -215,19 +215,19 @@ const ScannerSection = ({ scanning, barcodeDetected, onScan, onShowInstructions 
           </div>
 
           {/* Status text */}
-          <div className="flex flex-col items-center gap-1.5 mt-1 px-2">
-            <p className="text-base font-semibold opacity-90 text-center leading-snug" style={{ color: "var(--theme-font)" }}>
+          <div className="flex flex-col items-center gap-1 px-2">
+            <p className="text-sm font-semibold opacity-90 text-center leading-snug" style={{ color: "var(--theme-font)" }}>
               {barcodeDetected
                 ? t("processingFlightInfo") || "Processing flight info…"
                 : t("holdPass")}
             </p>
-            <p className="text-sm opacity-70 text-center" style={{ color: "var(--theme-font)" }}>
+            <p className="text-xs opacity-70 text-center" style={{ color: "var(--theme-font)" }}>
               {t("howToScanProperly")}
             </p>
           </div>
 
           {/* How-to button */}
-          <div className="flex items-center justify-center width-full mt-14" ><button
+          <div className="flex items-center justify-center width-full mt-1" ><button
             onClick={onShowInstructions}
             className="px-3 py-2 rounded-2xl text-[12px] font-bold flex items-center justify-center w-fit gap-2 transition-all border shadow-sm hover:brightness-110"
             style={{

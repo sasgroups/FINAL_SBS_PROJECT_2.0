@@ -6,7 +6,7 @@ const AssistanceFooter = () => {
 
   return (
     <div
-      className=" p-12 rounded-t-2xl backdrop-blur-sm"
+      className="rounded-t-2xl px-4 py-3 backdrop-blur-sm sm:px-6 sm:py-4"
       style={{
         borderTop: `1px solid var(--theme-border)`,
         // background: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03))",

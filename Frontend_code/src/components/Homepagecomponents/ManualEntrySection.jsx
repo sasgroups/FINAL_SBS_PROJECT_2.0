@@ -70,9 +70,8 @@ const ManualEntrySection = ({
   const selectAirline = (airline) => {
     setSelectedAirline(airline);
     setDropdownOpen(false);
+    onManualEntry(airline);
   };
-  const isReady = Boolean(selectedAirline);
-
   const AirplaneIcon = ({ className = "w-5 h-5" }) => (
     <svg
       className={className}
@@ -104,20 +103,20 @@ const ManualEntrySection = ({
 
   return (
     <div
-      className="rounded-3xl relative overflow-hidden h-full shadow-2xl"
+      className="relative h-full min-h-[460px] flex-1 overflow-hidden rounded-3xl shadow-2xl xl:min-h-[500px]"
       style={{
-        background: isReady ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.06)",
+        background: "rgba(255,255,255,0.06)",
         transition: "background 0.5s ease",
         border: `1px solid rgba(255,255,255,0.08)`,
       }}
     >
       <div
-        className="relative rounded-[23px] p-6 h-full flex flex-col w-full"
+        className="relative flex h-full min-h-[460px] w-full flex-col p-4 xl:min-h-[500px]"
         style={{ backgroundColor: "var(--theme-cardBg)" }}
       >
         {/* Header */}
         <div
-          className="flex items-center gap-3 mb-5 pb-4 border-b"
+          className="mb-3 flex items-center gap-3 border-b pb-3"
           style={{ borderColor: "rgba(255,255,255,0.08)" }}
         >
           <div
@@ -149,7 +148,7 @@ const ManualEntrySection = ({
         </div>
 
         {/* Body */}
-        <div className="flex-grow flex flex-col justify-between gap-5">
+        <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between pl-1">
               <label className="text-[13px] font-bold uppercase tracking-widest text-white flex items-center gap-2">
@@ -190,7 +189,7 @@ const ManualEntrySection = ({
                 }}
               >
                 <span className="flex items-center gap-3">
-                  {selectedAirline && <AirlineLogo airline={selectedAirline} className="w-14 h-14" />}
+                  {selectedAirline && <AirlineLogo airline={selectedAirline} className="h-10 w-10" />}
                   <span>{selectedAirline || t("chooseAirline")}</span>
                 </span>
                 <svg
@@ -215,7 +214,7 @@ const ManualEntrySection = ({
                     background: "var(--theme-cardBg)",
                     border: "1px solid var(--theme-border)",
                     boxShadow: "0 20px 40px rgba(0,0,0,0.7)",
-                    maxHeight: 280,
+                    maxHeight: 300,
                     overflowY: "auto",
                     WebkitOverflowScrolling: "touch",
                     overscrollBehavior: "contain",
@@ -269,7 +268,7 @@ const ManualEntrySection = ({
                             }
                             selectAirline(airline);
                           }}
-                          className="w-full text-left px-3  text-xl font-medium transition-colors duration-100 flex items-center gap-2 select-none rounded-lg"
+                          className="w-full text-left px-3 py-1 text-base font-medium transition-colors duration-100 flex items-center gap-2 select-none rounded-lg"
                           style={{
                             color: "var(--theme-font)",
                             opacity: selectedAirline === airline ? 1 : 0.75,
@@ -289,7 +288,7 @@ const ManualEntrySection = ({
                                 "transparent";
                           }}
                         >
-                          <AirlineLogo airline={airline} className="w-16 h-16" />
+                          <AirlineLogo airline={airline} className="h-12 w-12" />
                           <span className="flex-1 ml-2">{airline}</span>
                           {selectedAirline === airline && (
                             <svg
@@ -315,66 +314,6 @@ const ManualEntrySection = ({
             </div>
           </div>
 
-          {/* Continue Button */}
-          <div className="flex items-center justify-center width-full">
-            <button
-              onClick={onManualEntry}
-              disabled={!isReady}
-              className="w-fit px-8 py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 transition-all duration-300 border"
-              style={
-                isReady
-                  ? {
-                      backgroundColor: "var(--theme-font)",
-                      borderColor: "var(--theme-font)",
-                      color: "var(--theme-bg)",
-                      boxShadow: "0 4px 14px rgba(255,255,255,0.15)",
-                    }
-                  : {
-                      backgroundColor: "var(--theme-border)",
-                      borderColor: "var(--theme-border)",
-                      color: "var(--theme-font)",
-                      opacity: 0.4,
-                      cursor: "not-allowed",
-                    }
-              }
-            >
-              {isReady ? (
-                <>
-                  <span>{t("continueToBaggageCheck")}</span>
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2.5"
-                      d="M14 5l7 7m0 0l-7 7m7-7H3"
-                    />
-                  </svg>
-                </>
-              ) : (
-                <>
-                  <svg
-                    className="w-4 h-4 opacity-30"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2.5"
-                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8V7z"
-                    />
-                  </svg>
-                  <span>{t("selectAirline")}</span>
-                </>
-              )}
-            </button>
-          </div>
         </div>
       </div>
     </div>

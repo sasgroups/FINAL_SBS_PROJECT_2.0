@@ -14,6 +14,7 @@ const { setupScanner, setScannerSocket, reconnectScanner } = require("./services
 const { getScannerStatus } = require("./services/scannerStatus");
 const { getRealSenseStatus } = require("./services/realsenseService");
 const configRoutes = require("./routes/configRoutes");
+const { router: lightRouter } = require("./light");
 
 // ---- Stable status tracking (to avoid flapping) ----
 // Each component stores: { currentStable, consecutiveCount, lastRaw }
@@ -73,6 +74,7 @@ app.use(cors());
 app.use(express.json());
 app.use(fileUpload());
 app.use("/api", configRoutes);
+app.use(lightRouter);
 // Socket.IO
 setSocketInstance(io);
 setScannerSocket(io);
